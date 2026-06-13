@@ -1,0 +1,157 @@
+<svg viewBox="0 0 780 620" xmlns="http://www.w3.org/2000/svg" role="img" width="780" height="620">
+  <title>Agent Architect — System Architecture Diagram</title>
+  <desc>Multi-agent pipeline showing user input flowing through 8 AI agents powered by Azure AI Foundry, producing blueprint, diagram, code, and Word doc outputs.</desc>
+
+  <rect x="0" y="0" width="780" height="620" fill="#0d1117" rx="12"/>
+
+  <text x="390" y="30" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#e6edf3">Agent Architect — System Architecture</text>
+  <text x="390" y="48" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#7d8590">Microsoft Agents League Hackathon 2026 · Reasoning Agents Track</text>
+
+  <rect x="20" y="68" width="130" height="64" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="85" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#79c0ff">User Input</text>
+  <text x="85" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">Business idea /</text>
+  <text x="85" y="120" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">meeting notes</text>
+
+  <line x1="150" y1="100" x2="178" y2="100" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="178" y="68" width="120" height="64" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="238" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#79c0ff">Chainlit UI</text>
+  <text x="238" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">Streaming chat</text>
+  <text x="238" y="120" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">Step panels</text>
+
+  <line x1="298" y1="100" x2="326" y2="100" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="326" y="68" width="130" height="64" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="391" y="88" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#79c0ff">Orchestrator</text>
+  <text x="391" y="103" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">Chains agents</text>
+  <text x="391" y="116" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8b949e">step → step</text>
+  <text x="391" y="126" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#388bfd">pipeline/orchestrator.py</text>
+
+  <line x1="456" y1="100" x2="484" y2="100" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="484" y="62" width="140" height="76" rx="8" fill="#1c1c2e" stroke="#6e40c9" stroke-width="1.5"/>
+  <text x="554" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#d2a8ff">Azure AI Foundry</text>
+  <text x="554" y="100" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#a5a5c0">Phi-4-mini-instruct</text>
+  <text x="554" y="114" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#a5a5c0">Reasoning model</text>
+  <text x="554" y="128" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#6e40c9">Microsoft AI Platform</text>
+
+  <rect x="20" y="158" width="630" height="310" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="335" y="178" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7d8590">8 Specialist Reasoning Agents</text>
+  <text x="335" y="193" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#484f58">Each agent reads the previous agent's output and builds on it</text>
+
+  <rect x="32" y="202" width="142" height="58" rx="6" fill="#0d1117" stroke="#238636" stroke-width="1.2"/>
+  <text x="103" y="220" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">Step 1</text>
+  <text x="103" y="234" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Problem Analyzer</text>
+  <text x="103" y="248" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Problem · constraints · confidence</text>
+
+  <line x1="174" y1="231" x2="186" y2="231" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="186" y="202" width="142" height="58" rx="6" fill="#0d1117" stroke="#238636" stroke-width="1.2"/>
+  <text x="257" y="220" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">Step 2</text>
+  <text x="257" y="234" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Requirements</text>
+  <text x="257" y="248" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">FR · NFR · priorities</text>
+
+  <line x1="328" y1="231" x2="340" y2="231" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="340" y="202" width="142" height="58" rx="6" fill="#0d1117" stroke="#238636" stroke-width="1.2"/>
+  <text x="411" y="220" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">Step 3</text>
+  <text x="411" y="234" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Stakeholder Mapper</text>
+  <text x="411" y="248" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Who · goals · pain points</text>
+
+  <line x1="482" y1="231" x2="494" y2="231" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="494" y="202" width="142" height="58" rx="6" fill="#0d1117" stroke="#238636" stroke-width="1.2"/>
+  <text x="565" y="220" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">Step 4</text>
+  <text x="565" y="234" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Architecture Designer</text>
+  <text x="565" y="248" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Tech stack · components</text>
+
+  <line x1="565" y1="260" x2="565" y2="288" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="494" y="288" width="142" height="58" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="565" y="306" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#79c0ff">Step 5</text>
+  <text x="565" y="320" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">DB Schema Designer</text>
+  <text x="565" y="334" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Tables · columns · indexes</text>
+
+  <line x1="494" y1="317" x2="482" y2="317" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="340" y="288" width="142" height="58" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="411" y="306" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#79c0ff">Step 6</text>
+  <text x="411" y="320" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Roadmap Generator</text>
+  <text x="411" y="334" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Phases · milestones · weeks</text>
+
+  <line x1="340" y1="317" x2="328" y2="317" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="186" y="288" width="142" height="58" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="257" y="306" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#79c0ff">Step 7</text>
+  <text x="257" y="320" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Task Generator</text>
+  <text x="257" y="334" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Sprints · tasks · story points</text>
+
+  <line x1="186" y1="317" x2="174" y2="317" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="32" y="288" width="142" height="58" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="103" y="306" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#79c0ff">Step 8</text>
+  <text x="103" y="320" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e6edf3">Delivery Planner</text>
+  <text x="103" y="334" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Risks · critical path · confidence</text>
+
+  <line x1="103" y1="346" x2="103" y2="374" stroke="#21262d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <text x="335" y="392" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#7d8590">Post-Pipeline Generators</text>
+
+  <rect x="32" y="398" width="138" height="52" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.2"/>
+  <text x="101" y="420" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e3b341">Diagram Generator</text>
+  <text x="101" y="436" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">SVG architecture diagram</text>
+
+  <rect x="182" y="398" width="138" height="52" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.2"/>
+  <text x="251" y="420" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e3b341">Code Scaffolder</text>
+  <text x="251" y="436" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">React · Node · PostgreSQL zip</text>
+
+  <rect x="332" y="398" width="138" height="52" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.2"/>
+  <text x="401" y="420" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e3b341">DOCX Exporter</text>
+  <text x="401" y="436" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Formatted Word document</text>
+
+  <rect x="482" y="398" width="138" height="52" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.2"/>
+  <text x="551" y="420" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e3b341">GitHub Creator</text>
+  <text x="551" y="436" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d8590">Auto-create + push repo</text>
+
+  <rect x="20" y="472" width="630" height="60" rx="8" fill="#0f2d14" stroke="#238636" stroke-width="1.2"/>
+  <text x="90" y="496" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">📄</text>
+  <text x="90" y="512" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d8590">blueprint.md</text>
+  <text x="220" y="496" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">📊</text>
+  <text x="220" y="512" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d8590">architecture.svg</text>
+  <text x="350" y="496" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">📦</text>
+  <text x="350" y="512" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d8590">starter-code.zip</text>
+  <text x="480" y="496" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">📝</text>
+  <text x="480" y="512" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d8590">blueprint.docx</text>
+  <text x="610" y="496" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3fb950">🐙</text>
+  <text x="610" y="512" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7d8590">GitHub repo</text>
+
+  <text x="335" y="548" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#238636">Developer-Ready Outputs</text>
+
+  <rect x="20" y="568" width="12" height="10" rx="2" fill="#0d1117" stroke="#238636" stroke-width="1"/>
+  <text x="37" y="578" font-family="sans-serif" font-size="9" fill="#7d8590">Reasoning agents (step 1–4)</text>
+  <rect x="200" y="568" width="12" height="10" rx="2" fill="#0d1117" stroke="#388bfd" stroke-width="1"/>
+  <text x="217" y="578" font-family="sans-serif" font-size="9" fill="#7d8590">Reasoning agents (step 5–8)</text>
+  <rect x="390" y="568" width="12" height="10" rx="2" fill="#161b22" stroke="#d29922" stroke-width="1"/>
+  <text x="407" y="578" font-family="sans-serif" font-size="9" fill="#7d8590">Post-pipeline generators</text>
+  <rect x="560" y="568" width="12" height="10" rx="2" fill="#1c1c2e" stroke="#6e40c9" stroke-width="1"/>
+  <text x="577" y="578" font-family="sans-serif" font-size="9" fill="#7d8590">Azure AI Foundry</text>
+
+  <line x1="101" y1="450" x2="101" y2="470" stroke="#21262d" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="251" y1="450" x2="235" y2="470" stroke="#21262d" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="401" y1="450" x2="360" y2="470" stroke="#21262d" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="551" y1="450" x2="600" y2="470" stroke="#21262d" stroke-width="1" marker-end="url(#arr)"/>
+
+  <line x1="554" y1="138" x2="554" y2="155" stroke="#6e40c9" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="554" y1="155" x2="400" y2="155" stroke="#6e40c9" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="400" y1="155" x2="400" y2="165" stroke="#6e40c9" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <text x="490" y="152" font-family="sans-serif" font-size="8" fill="#6e40c9">powers all agents</text>
+
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#484f58"/>
+    </marker>
+    <marker id="arr2" markerWidth="7" markerHeight="7" refX="2" refY="3" orient="auto">
+      <path d="M7,0 L7,6 L0,3 z" fill="#484f58"/>
+    </marker>
+  </defs>
+</svg>

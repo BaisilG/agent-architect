@@ -1,0 +1,210 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="Agent Architect Architecture" id="agent-architect-arch">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== TITLE ===== -->
+        <mxCell id="title" value="🏗️ Agent Architect — System Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1F497D;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="750" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Microsoft Agents League Hackathon 2026 · Reasoning Agents Track · Powered by Azure AI Foundry" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="200" y="54" width="750" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== TOP ROW: INPUT FLOW ===== -->
+
+        <!-- User Input -->
+        <mxCell id="user-input" value="&lt;b&gt;User Input&lt;/b&gt;&lt;br/&gt;&lt;font color='#666666' style='font-size:10px'&gt;Business idea / meeting notes / requirements&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Input → Chainlit -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="user-input" target="chainlit-ui" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Chainlit UI -->
+        <mxCell id="chainlit-ui" value="&lt;b&gt;Chainlit UI&lt;/b&gt;&lt;br/&gt;&lt;font color='#666666' style='font-size:10px'&gt;Streaming chat · Collapsible step panels&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="90" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Chainlit → Orchestrator -->
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="chainlit-ui" target="orchestrator" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Orchestrator -->
+        <mxCell id="orchestrator" value="&lt;b&gt;Pipeline Orchestrator&lt;/b&gt;&lt;br/&gt;&lt;font color='#666666' style='font-size:10px'&gt;Chains 8 agents · output → next input&lt;/font&gt;&lt;br/&gt;&lt;font color='#0070C0' style='font-size:9px'&gt;pipeline/orchestrator.py&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="90" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: Orchestrator → Azure -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="orchestrator" target="azure-foundry" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Azure AI Foundry -->
+        <mxCell id="azure-foundry" value="&lt;b&gt;Azure AI Foundry&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Phi-4-mini-instruct&lt;/font&gt;&lt;br/&gt;&lt;font color='#666666' style='font-size:9px'&gt;Microsoft Reasoning Model · Powers all 8 agents&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="80" width="190" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Azure → Agents (dashed) -->
+        <mxCell id="e-azure-agents" value="powers all agents" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9673a6;fontColor=#9673a6;fontSize=9;" edge="1" source="azure-foundry" target="agents-container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== AGENTS CONTAINER ===== -->
+        <mxCell id="agents-container" value="8 Specialist Reasoning Agents — Each agent reads the previous agent&#39;s output and builds on it" style="swimlane;startSize=40;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="820" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- === ROW 1 AGENTS === -->
+
+        <!-- Step 1 -->
+        <mxCell id="step1" value="&lt;b&gt;🔍 Step 1&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Problem Analyzer&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Problem statement · constraints · confidence score&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="20" y="55" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 1→2 -->
+        <mxCell id="e-1-2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step1" target="step2" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="step2" value="&lt;b&gt;📋 Step 2&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Requirements Extractor&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;FR · NFR · priorities table&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="215" y="55" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 2→3 -->
+        <mxCell id="e-2-3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step2" target="step3" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="step3" value="&lt;b&gt;👥 Step 3&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Stakeholder Mapper&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Who · goals · pain points · user journey&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="410" y="55" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 3→4 -->
+        <mxCell id="e-3-4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step3" target="step4" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="step4" value="&lt;b&gt;🏗️ Step 4&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Architecture Designer&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Tech stack · components · data flow&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="605" y="55" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 4 down to 5 -->
+        <mxCell id="e-4-5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step4" target="step5" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- === ROW 2 AGENTS (right to left) === -->
+
+        <!-- Step 5 -->
+        <mxCell id="step5" value="&lt;b&gt;🗄️ Step 5&lt;/b&gt;&lt;br/&gt;&lt;b&gt;DB Schema Designer&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Tables · columns · indexes · relationships&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="605" y="165" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 5→6 -->
+        <mxCell id="e-5-6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step5" target="step6" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 6 -->
+        <mxCell id="step6" value="&lt;b&gt;🗺️ Step 6&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Roadmap Generator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Phases · milestones · weekly goals&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="410" y="165" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 6→7 -->
+        <mxCell id="e-6-7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step6" target="step7" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 7 -->
+        <mxCell id="step7" value="&lt;b&gt;✅ Step 7&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Task Generator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Sprints · tasks · story points · owners&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="215" y="165" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 7→8 -->
+        <mxCell id="e-7-8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step7" target="step8" parent="agents-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 8 -->
+        <mxCell id="step8" value="&lt;b&gt;🚀 Step 8&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Delivery Planner&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Risk register · critical path · go-live confidence&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="agents-container">
+          <mxGeometry x="20" y="165" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== GENERATORS ===== -->
+
+        <!-- Generator container -->
+        <mxCell id="gen-label" value="Post-Pipeline Generators" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="490" width="820" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow from agents to generators -->
+        <mxCell id="e-agents-gen" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step8" target="gen-diagram" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Diagram Generator -->
+        <mxCell id="gen-diagram" value="&lt;b&gt;📊 Diagram Generator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;SVG architecture diagram&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Code Scaffolder -->
+        <mxCell id="gen-code" value="&lt;b&gt;📦 Code Scaffolder&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;React · Node.js · PostgreSQL · Docker&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="235" y="520" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- DOCX Exporter -->
+        <mxCell id="gen-docx" value="&lt;b&gt;📝 DOCX Exporter&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Formatted Word document&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="430" y="520" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- GitHub Creator -->
+        <mxCell id="gen-github" value="&lt;b&gt;🐙 GitHub Creator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;Auto-create + push repo&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="520" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Markdown Exporter -->
+        <mxCell id="gen-md" value="&lt;b&gt;📄 Markdown Exporter&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:9px'&gt;blueprint.md export&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="820" y="520" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== OUTPUTS ===== -->
+        <mxCell id="output-label" value="Developer-Ready Outputs" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#27AE60;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="960" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out1" value="📊 architecture.svg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="630" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out2" value="📦 starter-code.zip" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="220" y="630" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out3" value="📝 blueprint.docx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="630" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out4" value="📄 blueprint.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="630" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out5" value="🐙 GitHub Repo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="760" y="630" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Generator → Output arrows -->
+        <mxCell id="e-g1-o1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="gen-diagram" target="out1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-g2-o2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="gen-code" target="out2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-g3-o3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="gen-docx" target="out3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-g4-o4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="gen-md" target="out4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-g5-o5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="gen-github" target="out5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
