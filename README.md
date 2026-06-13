@@ -1,7 +1,7 @@
 # 🏗️ Agent Architect
 
 > **From idea to developer-ready blueprint in 8 reasoning steps.**
-> Built on Azure AI Foundry for the Microsoft Agents League Hackathon 2026 — Reasoning Agents Track.
+> Built on Azure AI Foundry for the Microsoft Agents League Hackathon 2026. Reasoning Agents Track.
 
 ## Demo
 
@@ -11,7 +11,7 @@
 
 ## For Judges: Quickest Way to Test
 
-**Option A — No Azure account needed (30 seconds)**
+**Option A. No Azure account needed (30 seconds)**
 
 ```bash
 git clone https://github.com/BaisilG/agent-architect
@@ -23,9 +23,9 @@ chainlit run app.py
 ```
 
 Open `http://localhost:8000` and type **`demo`** in the chat.
-The full 8-agent pipeline runs instantly with pre-loaded output — no API key required.
+The full 8-agent pipeline runs instantly with pre-loaded output. No API key required.
 
-**Option B — Live run with your own Azure AI Foundry credentials**
+**Option B. Live run with your own Azure AI Foundry credentials**
 
 Same steps above, but also:
 1. Copy `.env.example` to `.env`
@@ -37,7 +37,7 @@ Same steps above, but also:
 ## What It Does
 
 Paste any business idea, meeting notes, or requirements.
-Agent Architect runs it through an **8-step multi-agent reasoning pipeline** — each agent builds on the previous one's output — and delivers:
+Agent Architect runs it through an **8-step multi-agent reasoning pipeline** where each agent builds on the previous one's output and delivers:
 
 - ✅ Problem statement, requirements, stakeholder map
 - ✅ System architecture + **visual architecture diagram**
@@ -56,7 +56,7 @@ Agent Architect runs it through an **8-step multi-agent reasoning pipeline** —
 > **Want to explore or edit the diagram?**
 > [![Open in draw.io](https://img.shields.io/badge/Open%20in-draw.io-orange?logo=diagramsdotnet&logoColor=white)](https://app.diagrams.net/#Uhttps://raw.githubusercontent.com/BaisilG/agent-architect/main/architecture.drawio)
 >
-> Click the badge above to open `architecture.drawio` directly in [draw.io](https://app.diagrams.net/) — fully editable, no account required.
+> Click the badge above to open `architecture.drawio` directly in [draw.io](https://app.diagrams.net/). Fully editable, no account required.
 
 ---
 
@@ -205,10 +205,10 @@ Open your browser and go to `http://localhost:8000`
 1. Type your business idea, meeting notes, or requirements into the chat box
 2. Hit Enter and watch the 8 agents work through your idea step by step in real time
 3. When the pipeline finishes, click the download buttons to get your files:
-   - `blueprint.docx` — full formatted Word document
-   - `blueprint.md` — Markdown version
-   - `starter-code.zip` — working project scaffold ready to run
-   - `architecture.svg` — visual system architecture diagram
+   - `blueprint.docx` full formatted Word document
+   - `blueprint.md` Markdown version
+   - `starter-code.zip` working project scaffold ready to run
+   - `architecture.svg` visual system architecture diagram
 
 ---
 
@@ -234,17 +234,17 @@ in a dashboard. 2 developers, 8 weeks to launch.
 
 | File | Contents |
 |------|----------|
-| `blueprint.docx` | Formatted Word document — all 8 sections |
+| `blueprint.docx` | Formatted Word document with all 8 sections |
 | `blueprint.md` | Markdown version of the full blueprint |
 | `starter-code.zip` | Working project scaffold (Express API, React, PostgreSQL, Docker) |
-| `architecture-diagram.svg` | Visual system architecture diagram |
+| `architecture.svg` | Visual system architecture diagram |
 
 ---
 
 ## License
 
-MIT License — © 2026 Baisil Geevarghese
+MIT License. © 2026 Baisil Geevarghese
 
 ---
 
-*Built by [Baisil Geevarghese](https://github.com/BaisilG) for the Microsoft Agents League Hackathon 2026 — Reasoning Agents Track*
+*Built by [Baisil Geevarghese](https://github.com/BaisilG) for the Microsoft Agents League Hackathon 2026. Reasoning Agents Track.*
